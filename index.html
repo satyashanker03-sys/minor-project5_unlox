@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+
+    <div class="container">
+        <h1>Simple Expense Tracker</h1>
+        <p class="total-box">Total Spent: <strong>₹{{ "%.2f"|format(total) }}</strong></p>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <h2>Add New Expense</h2>
+        <form action="{{ url_for('add_expense') }}" method="POST">
+            <label for="title">Expense Title:</label>
+            <input type="text" id="title" name="title" placeholder="e.g., Bus Ticket">
+
+            <label for="category">Category:</label>
+            <select id="category" name="category">
+                <option value="">-- Choose Category --</option>
+                {% for cat in categories %}
+                    <option value="{{ cat }}">{{ cat }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="amount">Amount (₹):</label>
+            <input type="text" id="amount" name="amount" placeholder="e.g., 150">
+
+            <button type="submit">Add Expense</button>
+        </form>
+
+        <h2>Recorded Expenses</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Amount (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in expenses %}
+                <tr>
+                    <td>{{ item.title }}</td>
+                    <td>{{ item.category }}</td>
+                    <td>₹{{ "%.2f"|format(item.amount) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

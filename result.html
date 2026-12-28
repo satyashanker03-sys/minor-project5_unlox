@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Expense Added</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+
+    <div class="container">
+        <div class="success">Expense added successfully!</div>
+
+        <h1>Expense Summary</h1>
+        <p><strong>Title:</strong> {{ expense.title }}</p>
+        <p><strong>Category:</strong> {{ expense.category }}</p>
+        <p><strong>Amount:</strong> ₹{{ "%.2f"|format(expense.amount) }}</p>
+
+        <p class="total-box">
+            Updated Total Spent: <strong>₹{{ "%.2f"|format(total) }}</strong>
+            ({{ count }} total entries)
+        </p>
+
+        <a class="btn" href="{{ url_for('index') }}">Add Another Expense</a>
+    </div>
+</body>
+</html>

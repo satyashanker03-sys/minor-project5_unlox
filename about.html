@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+
+    <div class="container">
+        <h1>About This Project</h1>
+        <p>
+            This is a simple Expense Tracker built with Python Flask. It helps track
+            daily spending and automatically calculates your total expenses.
+        </p>
+
+        <h2>Routes Used</h2>
+        <ul>
+            <li><strong>/ (GET):</strong> Displays the expense form and all saved expenses.</li>
+            <li><strong>/add (POST):</strong> Validates form input, saves the expense, and displays the result.</li>
+            <li><strong>/about (GET):</strong> Explains the project and its routes.</li>
+        </ul>
+
+        <a class="btn" href="{{ url_for('index') }}">Back to Home</a>
+    </div>
+</body>
+</html>
